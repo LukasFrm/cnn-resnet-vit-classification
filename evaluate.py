@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 import torch
-from sklearn.metrics import f1_score
+from sklearn.metrics import confusion_matrix, f1_score
 
 from data.dataset import create_dataloaders
 from models.baseline_cnn import BaselineCNN
@@ -14,7 +14,7 @@ RESULTS_PATH = Path("results/baseline_validation.json")
 NUM_CLASSES = 120
 
 
-def evaluate(model, loader, device):
+def evaluate(model, loader, device, *, include_confusion=False):
     model.eval()
 
     total = 0
@@ -67,12 +67,17 @@ def evaluate(model, loader, device):
         zero_division=0,
     )
 
-    return {
+    metrics = {
         "samples": total,
         "top1_accuracy": top1_accuracy,
         "top5_accuracy": top5_accuracy,
         "macro_f1": float(macro_f1),
     }
+    if include_confusion:
+        metrics["confusion_matrix"] = confusion_matrix(
+            all_labels, all_predictions, labels=list(range(NUM_CLASSES))
+        ).tolist()
+    return metrics
 
 
 def main():

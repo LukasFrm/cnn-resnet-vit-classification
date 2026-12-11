@@ -3,9 +3,7 @@ import torch.nn as nn
 from torchvision.models import resnet50, ResNet50_Weights
 
 
-def create_resnet50(num_classes=120):
-    weights = ResNet50_Weights.DEFAULT
-
+def create_resnet50(num_classes=120, *, weights=ResNet50_Weights.IMAGENET1K_V2):
     model = resnet50(weights=weights)
 
     # Replace ImageNet's 1000-class output layer.

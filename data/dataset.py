@@ -74,7 +74,7 @@ class StanfordDogsDataset(Dataset):
 
 
 
-def create_dataloaders(batch_size=32):
+def create_train_val_dataloaders(batch_size=BATCH_SIZE):
     full_train_dataset = StanfordDogsDataset(
         DATASET_DIR / "train_list.mat",
         transform=train_transform,
@@ -85,17 +85,12 @@ def create_dataloaders(batch_size=32):
         transform=eval_transform,
     )
 
-    test_dataset = StanfordDogsDataset(
-        DATASET_DIR / "test_list.mat",
-        transform=eval_transform,
-    )
-
     indices = list(range(len(full_train_dataset)))
 
     train_indices, val_indices = train_test_split(
         indices,
         test_size=0.20,
-        random_state=42,
+        random_state=RANDOM_STATE,
         stratify=full_train_dataset.labels,
     )
 
@@ -114,13 +109,24 @@ def create_dataloaders(batch_size=32):
         shuffle=False,
     )
 
-    test_loader = DataLoader(
+    return train_loader, val_loader
+
+
+def create_test_dataloader(batch_size=BATCH_SIZE):
+    test_dataset = StanfordDogsDataset(
+        DATASET_DIR / "test_list.mat",
+        transform=eval_transform,
+    )
+    return DataLoader(
         test_dataset,
         batch_size=batch_size,
         shuffle=False,
     )
 
-    return train_loader, val_loader, test_loader
+
+def create_dataloaders(batch_size=BATCH_SIZE):
+    train_loader, val_loader = create_train_val_dataloaders(batch_size)
+    return train_loader, val_loader, create_test_dataloader(batch_size)
 
 if __name__ == "__main__":
     train_loader, val_loader, test_loader = create_dataloaders()

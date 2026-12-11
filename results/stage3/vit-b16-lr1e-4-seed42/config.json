@@ -1,0 +1,17 @@
+{
+  "model": "ViT-B/16",
+  "pretrained_weights": "IMAGENET1K_V1",
+  "epochs": 10,
+  "batch_size": 16,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "seed": 42,
+  "split_seed": 42,
+  "training_samples": 9600,
+  "validation_samples": 2400,
+  "device": "mps",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "torch": "2.14.1",
+  "torchvision": "0.29.1"
+}
