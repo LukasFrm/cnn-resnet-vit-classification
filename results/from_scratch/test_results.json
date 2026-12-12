@@ -1,0 +1,96 @@
+{
+  "config": {
+    "dataset": "Stanford Dogs",
+    "split_seed": 42,
+    "training_images": 9600,
+    "validation_images": 2400,
+    "split_indices_sha256": "56720c618b8c220b1f61701c114f6666013b54ac650c0b15c53756a589da0042",
+    "train_list_sha256": "b5e2f123a93cf05cbe4f45519b5947d217825aea7321b10a80fe8ac677b6560e",
+    "test_list_sha256": "eee204bd000b681b4adc4cb31e957ab4143d87e4b6ef849f12bb46a268ae6c4b",
+    "training_seeds": [
+      42,
+      43
+    ],
+    "epochs": 10,
+    "batch_size": 16,
+    "optimizer": "AdamW",
+    "learning_rate_peak": 0.0003,
+    "learning_rate_initial": 9.999999999999999e-05,
+    "learning_rate_schedule": "1 warmup epoch, then cosine decay to 3e-5",
+    "weight_decay": 0.01,
+    "pretrained_weights": null,
+    "checkpoint_selection": "Highest validation top-1, ties go to earliest epoch",
+    "device": "mps",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "torch": "2.14.1",
+    "torchvision": "0.29.1"
+  },
+  "runs": [
+    {
+      "model": "ViT-B/16",
+      "seed": 42,
+      "checkpoint_epoch": 10,
+      "checkpoint_sha256": "6c03c0e3bb7a7b9fb6a2e503b423401e596e935fb1ac0cf7623eaa2111a55cb8",
+      "validation_top1": 0.04791666666666667,
+      "samples": 8580,
+      "top1_accuracy": 0.052214452214452214,
+      "top5_accuracy": 0.18624708624708625,
+      "macro_f1": 0.03484118381526103
+    },
+    {
+      "model": "ResNet-50",
+      "seed": 42,
+      "checkpoint_epoch": 10,
+      "checkpoint_sha256": "b79b30dc6d4260082843db0bd5f12c085c61aeedf83fb31006ba6fcda18051cc",
+      "validation_top1": 0.13208333333333333,
+      "samples": 8580,
+      "top1_accuracy": 0.15291375291375292,
+      "top5_accuracy": 0.4160839160839161,
+      "macro_f1": 0.12249562209414559
+    },
+    {
+      "model": "Baseline CNN",
+      "seed": 42,
+      "checkpoint_epoch": 10,
+      "checkpoint_sha256": "2e0e9de5ad43b3a255dc5f4eb3b6c1b4a907436f8168ee094d1138f617f779ed",
+      "validation_top1": 0.05625,
+      "samples": 8580,
+      "top1_accuracy": 0.060722610722610725,
+      "top5_accuracy": 0.21293706293706294,
+      "macro_f1": 0.04181852887047872
+    },
+    {
+      "model": "ViT-B/16",
+      "seed": 43,
+      "checkpoint_epoch": 10,
+      "checkpoint_sha256": "9c0320d6efa4d0e9ea382c4f712b91fa6069180c46f792dee3c4fd86866e9a26",
+      "validation_top1": 0.04958333333333333,
+      "samples": 8580,
+      "top1_accuracy": 0.057692307692307696,
+      "top5_accuracy": 0.19393939393939394,
+      "macro_f1": 0.03686252887617138
+    },
+    {
+      "model": "ResNet-50",
+      "seed": 43,
+      "checkpoint_epoch": 10,
+      "checkpoint_sha256": "3c10792f376eea46df749d7c70c2b5a92b3756ea0f06b51ea1167a7a171cdb6a",
+      "validation_top1": 0.12833333333333333,
+      "samples": 8580,
+      "top1_accuracy": 0.13857808857808857,
+      "top5_accuracy": 0.40442890442890445,
+      "macro_f1": 0.10889472284530115
+    },
+    {
+      "model": "Baseline CNN",
+      "seed": 43,
+      "checkpoint_epoch": 10,
+      "checkpoint_sha256": "fd334ca887a9362c20b73b03a2fbb49d1f9fbce5b3e0add567c3d44f243aed1e",
+      "validation_top1": 0.05291666666666667,
+      "samples": 8580,
+      "top1_accuracy": 0.05909090909090909,
+      "top5_accuracy": 0.2043123543123543,
+      "macro_f1": 0.03966743497791561
+    }
+  ]
+}
